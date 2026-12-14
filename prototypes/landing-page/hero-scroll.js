@@ -66,14 +66,18 @@ export function initHeroScroll() {
       return col
     })
 
-    const height = hero.clientHeight
+    // Positions are in the covers layer, which starts above the hero (under the header)
+    const shift = -layer.offsetTop
+    const height = hero.clientHeight + shift
     const size = cols[0].getBoundingClientRect().width // fractional on fluid columns: keep it exact
     const row = size + parseFloat(getComputedStyle(cols[0]).rowGap)
     // The line sits where the hero content is centred: between the top padding and the steps
     const pad = getComputedStyle(intro)
-    const centre = (parseFloat(pad.paddingTop) + height - parseFloat(pad.paddingBottom)) / 2
+    const centre = shift + (parseFloat(pad.paddingTop) + hero.clientHeight - parseFloat(pad.paddingBottom)) / 2
     const landTop = centre - size / 2
-    const stepsTop = steps.offsetTop
+    // For the header: its fill is complete when the covers line reaches it (main.js)
+    hero.dataset.lineTop = landTop - shift
+    const stepsTop = shift + steps.offsetTop
 
     const tl = gsap.timeline({ defaults: { ease: 'none' } })
 

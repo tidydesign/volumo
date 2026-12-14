@@ -212,18 +212,15 @@
   transition: opacity var(--lp-header-theme-duration) var(--ease-default);
 }
 
-/* Dark fill as a layer under the light one, so it can fade out at the top of the page */
+/* Dark fill as a layer under the light one, so it can fade out while the header is over the hero */
 .lp-header::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -2;
   background-color: var(--lp-surface-dark);
-  transition: opacity var(--lp-header-theme-duration) var(--ease-default);
-}
-
-.lp-header--top::after {
-  opacity: 0;
+  /* Set from the scroll by main.js: 0 over the hero, 1 once the covers line reaches the header */
+  opacity: var(--lp-header-fill, 1);
 }
 
 .lp-header--light {
@@ -562,7 +559,8 @@
 .covers {
   --lp-covers-row-gap: var(--lp-gap-2xl);
   position: absolute;
-  inset: 0;
+  /* Up under the (see-through) header too, so the covers leave at the top of the screen */
+  inset: calc(-1 * var(--lp-header-height)) 0 0;
   z-index: 1;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

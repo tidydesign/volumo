@@ -95,14 +95,21 @@ function initHeaderTheme() {
   const header = document.querySelector('.lp-header')
   const sections = [...document.querySelectorAll('main section, .lp-footer')]
   let light = null
-  let top = null
+  const hero = document.querySelector('.hero')
+  let fill = null
 
   const update = () => {
-    // At the very top the header is see-through, so the hero's glow shows under it
-    const atTop = window.scrollY < 1
-    if (atTop !== top) {
-      top = atTop
-      header.classList.toggle('lp-header--top', top)
+    // See-through over the hero, pinned part included. Once the hero itself moves up, the
+    // fill comes in with the scroll and is complete when the covers line reaches the header
+    // (no covers with reduced motion: then by the hero's top padding)
+    const moved = header.offsetHeight - hero.getBoundingClientRect().top
+    const lineTop = Number(hero.dataset.lineTop) || parseFloat(getComputedStyle(hero).paddingTop)
+    // The line sits lineTop below the hero top, which starts right under the header
+    const reach = Math.max(1, lineTop)
+    const nextFill = Math.round(Math.min(1, Math.max(0, moved / reach)) * 100) / 100
+    if (nextFill !== fill) {
+      fill = nextFill
+      header.style.setProperty('--lp-header-fill', fill)
     }
     // The section under the header's vertical middle decides
     const y = header.offsetHeight / 2
