@@ -15,12 +15,14 @@ const prototypes = Object.fromEntries(
 )
 
 // Short URLs: /<name> serves prototypes/<name>/ (same as the rewrite in vercel.json).
+// Checked on every request, so a prototype added while the dev server runs works without a restart.
 const shortUrls = {
   name: 'prototype-short-urls',
   configureServer(server) {
     server.middlewares.use((req, _res, next) => {
       const match = req.url.match(/^\/([\w-]+)\/?(\?.*)?$/)
-      if (match && match[1] in prototypes) req.url = `/prototypes/${match[1]}/${match[2] ?? ''}`
+      const isPrototype = match && !match[1].startsWith('_') && existsSync(resolve(prototypesDir, match[1], 'index.html'))
+      if (isPrototype) req.url = `/prototypes/${match[1]}/${match[2] ?? ''}`
       next()
     })
   },

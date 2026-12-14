@@ -22,6 +22,9 @@
 2. Поправить <title> и разметку
 3. Общие токены — из src/styles/tokens.css, свои стили — в style.css прототипа
 
+## Figma
+- Для этого проекта использовать MCP-сервер `figma-volumo` (свой аккаунт Figma), а не общий `figma`
+
 ## Дизайн-токены
 - Цвета, шрифты и отступы берём из Figma Variables и кладём в CSS custom properties в tokens.css
 - Сейчас в tokens.css заглушки, заменить на значения из Figma, когда появится дизайн-система

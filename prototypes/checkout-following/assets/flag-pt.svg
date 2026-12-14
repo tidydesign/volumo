@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="16" viewBox="0 0 24 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Flags/Portugal" clip-path="url(#clip0_0_60)">
+<path id="Vector" d="M24 0.00012207H0V15.9998H24V0.00012207Z" fill="#D80027"/>
+<path id="Vector_2" d="M9.21755 0.00012207V8.26081V15.9998H0V0.00012207H9.21755Z" fill="#6DA544"/>
+<path id="Vector_3" d="M9.21753 11C10.8744 11 12.2175 9.65685 12.2175 8C12.2175 6.34315 10.8744 5 9.21753 5C7.56067 5 6.21753 6.34315 6.21753 8C6.21753 9.65685 7.56067 11 9.21753 11Z" fill="#FFDA44"/>
+<path id="Vector_4" d="M7.52979 6.5V8.37505C7.52979 9.30702 8.28532 10.0625 9.21729 10.0625C10.1493 10.0625 10.9048 9.30702 10.9048 8.37505V6.5H7.52979Z" fill="#D80027"/>
+<path id="Vector_5" d="M9.21729 8.9375C8.90711 8.9375 8.65479 8.68517 8.65479 8.375V7.625H9.77983V8.375C9.77979 8.68512 9.52741 8.9375 9.21729 8.9375Z" fill="#F0F0F0"/>
+</g>
+<defs>
+<clipPath id="clip0_0_60">
+<rect width="24" height="16" fill="white"/>
+</clipPath>
+</defs>
+</svg>
