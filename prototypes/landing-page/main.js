@@ -96,6 +96,7 @@ function initHeaderTheme() {
   const sections = [...document.querySelectorAll('main section, .lp-footer')]
   let light = null
   const hero = document.querySelector('.hero')
+  const finale = document.querySelector('.finale')
   let fill = null
 
   const update = () => {
@@ -106,7 +107,11 @@ function initHeaderTheme() {
     const lineTop = Number(hero.dataset.lineTop) || parseFloat(getComputedStyle(hero).paddingTop)
     // The line sits lineTop below the hero top, which starts right under the header
     const reach = Math.max(1, lineTop)
-    const nextFill = Math.round(Math.min(1, Math.max(0, moved / reach)) * 100) / 100
+    // The finale mirrors it: the fill fades out as the finale comes up and is gone once the
+    // finale's top reaches the top of the screen (its glow runs on under the footer)
+    const finaleFill = finale.getBoundingClientRect().top / parseFloat(getComputedStyle(finale).paddingTop)
+    const shown = Math.min(1, Math.max(0, Math.min(moved / reach, finaleFill)))
+    const nextFill = Math.round(shown * 100) / 100
     if (nextFill !== fill) {
       fill = nextFill
       header.style.setProperty('--lp-header-fill', fill)

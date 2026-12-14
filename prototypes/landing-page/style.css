@@ -219,7 +219,7 @@
   inset: 0;
   z-index: -2;
   background-color: var(--lp-surface-dark);
-  /* Set from the scroll by main.js: 0 over the hero, 1 once the covers line reaches the header */
+  /* Set from the scroll by main.js: 0 over the hero and the finale, 1 in between */
   opacity: var(--lp-header-fill, 1);
 }
 
