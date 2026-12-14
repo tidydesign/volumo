@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="521" height="696" viewBox="0 0 521 696" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Rectangle 3" filter="url(#filter0_f_0_4)">
+<path d="M377 348.423L260.742 552L144 347.577L260.258 144L377 348.423Z" fill="url(#paint0_radial_0_4)"/>
+</g>
+<defs>
+<filter id="filter0_f_0_4" x="0" y="0" width="521" height="696" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="72" result="effect1_foregroundBlur_0_4"/>
+</filter>
+<radialGradient id="paint0_radial_0_4" cx="0" cy="0" r="1" gradientTransform="matrix(-10.514 -147.498 83.8841 -18.3345 260.742 477.933)" gradientUnits="userSpaceOnUse">
+<stop stop-color="#4E198C"/>
+<stop offset="0.682702" stop-color="#D400D1"/>
+<stop offset="1" stop-color="#871649"/>
+</radialGradient>
+</defs>
+</svg>

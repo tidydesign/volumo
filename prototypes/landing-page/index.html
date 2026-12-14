@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Flex:opsz,wdth,wght,GRAD,XOPQ,XTRA,YOPQ,YTAS,YTDE,YTFI,YTLC,YTUC@8..144,25..151,100..1000,-200..150,27..175,323..603,25..135,649..854,-305..-98,560..788,416..570,528..760&display=swap" rel="stylesheet" />
+    <title>Volumo — Landing Page 01</title>
+  </head>
+  <body class="lp">
+    <header class="lp-header">
+      <div class="lp-header__brand">
+        <a class="lp-header__home" href="#top" aria-label="Volumo">
+          <img class="lp-header__logo lp-header__logo--on-dark" src="/prototypes/landing-page/assets/logo.svg" alt="" width="87" height="20" />
+          <img class="lp-header__logo lp-header__logo--on-light" src="/prototypes/landing-page/assets/logo-dark.svg" alt="" width="87" height="20" />
+        </a>
+        <span class="lp-header__tagline">Where to buy DJ music</span>
+      </div>
+      <nav class="lp-header__nav" aria-label="Sections">
+        <a href="#why">Why</a>
+        <a href="#compare">Compare</a>
+        <a href="#features">Features</a>
+        <a href="#listen">Listen</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="lp-button lp-header__cta" href="#">
+        <img src="/prototypes/landing-page/assets/icon-arrow-right.svg" alt="" width="20" height="20" />
+        Create a free account
+      </a>
+    </header>
+
+    <main>
+      <!-- Hero -->
+      <section class="hero" id="top">
+        <!-- Background Gradient (Figma): its glow sits on the page's top-left corner, under the header -->
+        <div class="lp-glow lp-glow--hero" aria-hidden="true">
+          <div class="lp-glow__frame"><img class="lp-glow__img" src="/prototypes/landing-page/assets/gradient/hero.svg" alt="" width="2397" height="2082" /></div>
+        </div>
+        <div class="hero__intro lp-grid">
+          <h1 class="hero__title">
+            <span class="hero__title-accent">A record shop</span>
+            <span>for the digital age</span>
+          </h1>
+          <div class="hero__lead">
+            <p class="hero__text">Our checks and curators turn the slop away at the door,<br class="lp-break" /> so your time goes on music worth hearing. You hear almost the whole track first and buy only what fits your sound.<br class="lp-break" /> No subscription, so a track you buy is yours.</p>
+            <a class="lp-button" href="#">
+              <img src="/prototypes/landing-page/assets/icon-arrow-right.svg" alt="" width="20" height="20" />
+              Create a free account
+            </a>
+          </div>
+        </div>
+
+        <!-- Source covers: hero-scroll.js deals them into columns (duplicated as needed) -->
+        <div class="covers" aria-hidden="true">
+            <div class="covers__item"><img src="/prototypes/landing-page/assets/covers/cover-01.jpg" alt="" width="96" height="96" /></div>
+            <div class="covers__item"><img src="/prototypes/landing-page/assets/covers/cover-02.jpg" alt="" width="96" height="96" /></div>
+            <div class="covers__item"><img src="/prototypes/landing-page/assets/covers/cover-03.jpg" alt="" width="96" height="96" /></div>
+            <div class="covers__item"><img src="/prototypes/landing-page/assets/covers/cover-04.jpg" alt="" width="96" height="96" /></div>
+            <div class="covers__item"><img src="/prototypes/landing-page/assets/covers/cover-05.jpg" alt="" width="96" height="96" /></div>
+            <div class="covers__item"><img src="/prototypes/landing-page/assets/covers/cover-06.jpg" alt="" width="96" height="96" /></div>
+            <div class="covers__item"><img src="/prototypes/landing-page/assets/covers/cover-07.jpg" alt="" width="96" height="96" /></div>
+            <div class="covers__item"><img src="/prototypes/landing-page/assets/covers/cover-08.jpg" alt="" width="96" height="96" /></div>
+            <div class="covers__item"><img src="/prototypes/landing-page/assets/covers/cover-09.jpg" alt="" width="96" height="96" /></div>
+            <div class="covers__item"><img src="/prototypes/landing-page/assets/covers/cover-10.jpg" alt="" width="96" height="96" /></div>
+            <div class="covers__item"><img src="/prototypes/landing-page/assets/covers/cover-11.jpg" alt="" width="96" height="96" /></div>
+            <div class="covers__item"><img src="/prototypes/landing-page/assets/covers/cover-12.jpg" alt="" width="96" height="96" /></div>
+            <div class="covers__item"><img src="/prototypes/landing-page/assets/covers/cover-13.jpg" alt="" width="96" height="96" /></div>
+            <div class="covers__item"><img src="/prototypes/landing-page/assets/covers/cover-14.jpg" alt="" width="96" height="96" /></div>
+            <div class="covers__item"><img src="/prototypes/landing-page/assets/covers/cover-15.jpg" alt="" width="96" height="96" /></div>
+            <div class="covers__item"><img src="/prototypes/landing-page/assets/covers/cover-16.jpg" alt="" width="96" height="96" /></div>
+            <div class="covers__item"><img src="/prototypes/landing-page/assets/covers/cover-17.jpg" alt="" width="96" height="96" /></div>
+            <div class="covers__item"><img src="/prototypes/landing-page/assets/covers/cover-18.jpg" alt="" width="96" height="96" /></div>
+            <div class="covers__item"><img src="/prototypes/landing-page/assets/covers/cover-19.jpg" alt="" width="96" height="96" /></div>
+            <div class="covers__item"><img src="/prototypes/landing-page/assets/covers/cover-20.jpg" alt="" width="96" height="96" /></div>
+            <div class="covers__item"><img src="/prototypes/landing-page/assets/covers/cover-21.jpg" alt="" width="96" height="96" /></div>
+            <div class="covers__item"><img src="/prototypes/landing-page/assets/covers/cover-22.jpg" alt="" width="96" height="96" /></div>
+            <div class="covers__item"><img src="/prototypes/landing-page/assets/covers/cover-23.jpg" alt="" width="96" height="96" /></div>
+            <div class="covers__item"><img src="/prototypes/landing-page/assets/covers/cover-24.jpg" alt="" width="96" height="96" /></div>
+            <div class="covers__item"><img src="/prototypes/landing-page/assets/covers/cover-25.jpg" alt="" width="96" height="96" /></div>
+            <div class="covers__item"><img src="/prototypes/landing-page/assets/covers/cover-26.jpg" alt="" width="96" height="96" /></div>
+            <div class="covers__item"><img src="/prototypes/landing-page/assets/covers/cover-27.jpg" alt="" width="96" height="96" /></div>
+            <div class="covers__item"><img src="/prototypes/landing-page/assets/covers/cover-28.jpg" alt="" width="96" height="96" /></div>
+            <div class="covers__item"><img src="/prototypes/landing-page/assets/covers/cover-29.jpg" alt="" width="96" height="96" /></div>
+            <div class="covers__item"><img src="/prototypes/landing-page/assets/covers/cover-30.jpg" alt="" width="96" height="96" /></div>
+            <div class="covers__item"><img src="/prototypes/landing-page/assets/covers/cover-31.jpg" alt="" width="96" height="96" /></div>
+            <div class="covers__item"><img src="/prototypes/landing-page/assets/covers/cover-32.jpg" alt="" width="96" height="96" /></div>
+            <div class="covers__item"><img src="/prototypes/landing-page/assets/covers/cover-33.jpg" alt="" width="96" height="96" /></div>
+            <div class="covers__item"><img src="/prototypes/landing-page/assets/covers/cover-34.jpg" alt="" width="96" height="96" /></div>
+            <div class="covers__item"><img src="/prototypes/landing-page/assets/covers/cover-35.jpg" alt="" width="96" height="96" /></div>
+            <div class="covers__item"><img src="/prototypes/landing-page/assets/covers/cover-36.jpg" alt="" width="96" height="96" /></div>
+            <div class="covers__item"><img src="/prototypes/landing-page/assets/covers/cover-37.jpg" alt="" width="96" height="96" /></div>
+            <div class="covers__item"><img src="/prototypes/landing-page/assets/covers/cover-38.jpg" alt="" width="96" height="96" /></div>
+            <div class="covers__item"><img src="/prototypes/landing-page/assets/covers/cover-39.jpg" alt="" width="96" height="96" /></div>
+            <div class="covers__item"><img src="/prototypes/landing-page/assets/covers/cover-40.jpg" alt="" width="96" height="96" /></div>
+            <div class="covers__item"><img src="/prototypes/landing-page/assets/covers/cover-41.jpg" alt="" width="96" height="96" /></div>
+            <div class="covers__item"><img src="/prototypes/landing-page/assets/covers/cover-42.jpg" alt="" width="96" height="96" /></div>
+        </div>
+        <div class="steps">
+          <div class="steps__progress"><span class="steps__progress-bar"></span></div>
+          <ol class="steps__list">
+            <li class="steps__item">
+              <p class="steps__label">The door</p>
+              <p class="steps__value">44% turned away</p>
+              <p class="steps__text">Quality checks, an AI scanner and our curators</p>
+            </li>
+            <li class="steps__item">
+              <p class="steps__label">The shelf</p>
+              <p class="steps__value">1 in 6 featured</p>
+              <p class="steps__text">Curators pick the best new releases each week</p>
+            </li>
+            <li class="steps__item">
+              <p class="steps__label">Your taste</p>
+              <p class="steps__value">Your genres</p>
+              <p class="steps__text">And the labels and artists you follow</p>
+            </li>
+            <li class="steps__item">
+              <p class="steps__label">Your feed</p>
+              <p class="steps__value">Ready to hear</p>
+              <p class="steps__text">Almost the whole track, before you pay</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- A bigger catalogue -->
+      <section class="catalogue lp-section lp-section--light">
+        <div class="catalogue__intro">
+          <div class="lp-heading">
+            <h2 class="lp-h2"><span class="lp-h2__muted">A bigger catalogue</span> <span>isn’t the point any more</span></h2>
+            <p class="lp-heading__text">Anyone can put millions of tracks online. What matters is how a store sorts them and what it puts in front of you.</p>
+          </div>
+          <blockquote class="catalogue__note">
+            <p class="catalogue__note-title">We respect your ears.</p>
+            <p class="catalogue__note-text">Sorting out the slop is our job, so you don't have to sit through it.</p>
+          </blockquote>
+        </div>
+        <div class="catalogue__stats">
+          <div class="stat stat--accent">
+            <p class="stat__value">9 in 10</p>
+            <p class="stat__text">Releases our scanner flagged as AI-made since September 2026 were turned away by our curators.</p>
+          </div>
+          <div class="stat stat--dark">
+            <p class="stat__value">44%</p>
+            <p class="stat__text">Of the releases sent to us since June 2026 were turned away at the door by our quality checks and curators.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Why DJs switch -->
+      <section class="why lp-section lp-section--light" id="why">
+        <h2 class="lp-h2 why__title"><span class="lp-h2__muted">Why DJs</span> <span>switch to Volumo</span></h2>
+        <ul class="why__track">
+          <li class="feature">
+            <div class="feature__art feature__art--files" aria-hidden="true">
+              <img class="feature__files-glow" src="/prototypes/landing-page/assets/features/files-glow.svg" alt="" width="666" height="666" />
+              <img class="feature__files-folder" src="/prototypes/landing-page/assets/features/files-folder.svg" alt="" width="224" height="256" />
+              <p class="feature__files-name">Okain – Wake Up (Original Mix).wav</p>
+            </div>
+            <div class="feature__body">
+              <h3 class="feature__title">Your files, yours to keep</h3>
+              <p class="feature__text">Every purchase is a file. Put it on a USB stick, play it on any CDJ or in any DJ app, record your set. No subscription to keep up.</p>
+            </div>
+          </li>
+          <li class="feature">
+            <div class="feature__art feature__art--formats" aria-hidden="true">
+              <img class="feature__formats-glow" src="/prototypes/landing-page/assets/features/formats-glow.svg" alt="" width="521" height="696" />
+              <ul class="feature__formats">
+                <li class="format-chip"><span class="format-chip__name">MP3</span><span class="format-chip__spec">320 kbps</span></li>
+                <li class="format-chip"><span class="format-chip__name">WAV</span><span class="format-chip__spec">16/24-bit, 44.1 kHz</span></li>
+                <li class="format-chip"><span class="format-chip__name">AIFF</span><span class="format-chip__spec">16/24-bit, 44.1 kHz</span></li>
+                <li class="format-chip"><span class="format-chip__name">FLAC</span><span class="format-chip__spec">16/24-bit, 44.1 kHz</span></li>
+              </ul>
+            </div>
+            <div class="feature__body">
+              <h3 class="feature__title">One price, any format</h3>
+              <p class="feature__text">MP3, WAV, AIFF or FLAC. The price stays the same whichever you pick.</p>
+            </div>
+          </li>
+          <li class="feature">
+            <img class="feature__image" src="/prototypes/landing-page/assets/features/preview.png" alt="" width="318" height="448" />
+            <div class="feature__body">
+              <h3 class="feature__title">Hear almost the whole track</h3>
+              <p class="feature__text">Listen before you pay, free and without a subscription.</p>
+            </div>
+          </li>
+          <li class="feature">
+            <img class="feature__image" src="/prototypes/landing-page/assets/features/redownload.png" alt="" width="318" height="318" />
+            <div class="feature__body">
+              <h3 class="feature__title">Download again any time</h3>
+              <p class="feature__text">Unlimited re-downloads in any format, for as long as the track is on Volumo.</p>
+            </div>
+          </li>
+          <li class="feature">
+            <img class="feature__image" src="/prototypes/landing-page/assets/features/hide-listened.png" alt="" width="318" height="353" />
+            <div class="feature__body">
+              <h3 class="feature__title">Hide what you've heard</h3>
+              <p class="feature__text">Played it and passed? Hide it, and every visit shows you music you haven't heard yet.</p>
+            </div>
+          </li>
+          <li class="feature">
+            <img class="feature__image" src="/prototypes/landing-page/assets/features/top-up.png" alt="" width="318" height="382" />
+            <div class="feature__body">
+              <h3 class="feature__title">30% off with a €70 top-up</h3>
+              <p class="feature__text">Top up your balance and every track you buy costs less for 30 days. The bigger the top-up, the bigger the discount.</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Seven questions -->
+      <section class="compare lp-section lp-section--light" id="compare">
+        <h2 class="lp-h2"><span class="lp-h2__muted">Seven questions</span> <span>to ask any DJ music store</span></h2>
+        <div class="compare__scroll">
+          <table class="compare__table">
+            <thead>
+              <tr>
+                <td class="compare__corner"></td>
+                <th class="compare__head compare__head--volumo" scope="col"><img src="/prototypes/landing-page/assets/logo-purple.svg" alt="Volumo" width="87" height="20" /></th>
+                <th class="compare__head" scope="col">Other DJ download stores <span>(pay per track)</span></th>
+                <th class="compare__head" scope="col">Streaming in DJ apps <span>(monthly plans)</span></th>
+                <th class="compare__head" scope="col">Record pools <span>(subscription downloads)</span></th>
+                <th class="compare__head" scope="col">General music stores <span>(everyday music shops)</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th class="compare__question" scope="row">Is there a monthly fee?</th>
+                <td class="compare__cell compare__cell--volumo"><img src="/prototypes/landing-page/assets/icon-check.svg" alt="Good" width="20" height="20" />No. Pay per track</td>
+                <td class="compare__cell"><img src="/prototypes/landing-page/assets/icon-check.svg" alt="Good" width="20" height="20" />No to buy tracks</td>
+                <td class="compare__cell"><img src="/prototypes/landing-page/assets/icon-cross.svg" alt="Bad" width="20" height="20" />Yes</td>
+                <td class="compare__cell"><img src="/prototypes/landing-page/assets/icon-cross.svg" alt="Bad" width="20" height="20" />Yes, about $25–70 a month</td>
+                <td class="compare__cell"><img src="/prototypes/landing-page/assets/icon-check.svg" alt="Good" width="20" height="20" />No. Pay per track</td>
+              </tr>
+              <tr>
+                <th class="compare__question" scope="row">Is the file yours to keep?</th>
+                <td class="compare__cell compare__cell--volumo"><img src="/prototypes/landing-page/assets/icon-check.svg" alt="Good" width="20" height="20" />Yes, a file you own</td>
+                <td class="compare__cell"><img src="/prototypes/landing-page/assets/icon-check.svg" alt="Good" width="20" height="20" />Yes, for purchases</td>
+                <td class="compare__cell"><img src="/prototypes/landing-page/assets/icon-cross.svg" alt="Bad" width="20" height="20" />No. You rent access while you pay</td>
+                <td class="compare__cell"><img src="/prototypes/landing-page/assets/icon-warning.svg" alt="Partly" width="20" height="20" />You get files, often under a promo-use licence</td>
+                <td class="compare__cell"><img src="/prototypes/landing-page/assets/icon-check.svg" alt="Good" width="20" height="20" />Yes</td>
+              </tr>
+              <tr>
+                <th class="compare__question" scope="row">Plays on any CDJ or USB, offline?</th>
+                <td class="compare__cell compare__cell--volumo"><img src="/prototypes/landing-page/assets/icon-check.svg" alt="Good" width="20" height="20" />Yes</td>
+                <td class="compare__cell"><img src="/prototypes/landing-page/assets/icon-check.svg" alt="Good" width="20" height="20" />Yes, purchased files</td>
+                <td class="compare__cell"><img src="/prototypes/landing-page/assets/icon-warning.svg" alt="Partly" width="20" height="20" />Only in supported apps. Offline only on top plans, or not at all</td>
+                <td class="compare__cell"><img src="/prototypes/landing-page/assets/icon-check.svg" alt="Good" width="20" height="20" />Yes</td>
+                <td class="compare__cell"><img src="/prototypes/landing-page/assets/icon-check.svg" alt="Good" width="20" height="20" />Yes</td>
+              </tr>
+              <tr>
+                <th class="compare__question" scope="row">Lossless at the same price?</th>
+                <td class="compare__cell compare__cell--volumo"><img src="/prototypes/landing-page/assets/icon-check.svg" alt="Good" width="20" height="20" />MP3, WAV, AIFF, FLAC: one price</td>
+                <td class="compare__cell"><img src="/prototypes/landing-page/assets/icon-check.svg" alt="Good" width="20" height="20" />Lossless can cost extra per track</td>
+                <td class="compare__cell"><img src="/prototypes/landing-page/assets/icon-neutral.svg" alt="Not applicable" width="20" height="20" />No files</td>
+                <td class="compare__cell"><img src="/prototypes/landing-page/assets/icon-check.svg" alt="Good" width="20" height="20" />Mostly MP3. WAV depends on the pool</td>
+                <td class="compare__cell"><img src="/prototypes/landing-page/assets/icon-cross.svg" alt="Bad" width="20" height="20" />Mostly AAC or MP3. Hi-res costs more</td>
+              </tr>
+              <tr>
+                <th class="compare__question" scope="row">Can you hear it before you pay, without a subscription?</th>
+                <td class="compare__cell compare__cell--volumo"><img src="/prototypes/landing-page/assets/icon-check.svg" alt="Good" width="20" height="20" />Almost the whole track, free</td>
+                <td class="compare__cell"><img src="/prototypes/landing-page/assets/icon-warning.svg" alt="Partly" width="20" height="20" />Short previews. Full tracks can need a subscription</td>
+                <td class="compare__cell"><img src="/prototypes/landing-page/assets/icon-warning.svg" alt="Partly" width="20" height="20" />Full tracks, with a subscription</td>
+                <td class="compare__cell"><img src="/prototypes/landing-page/assets/icon-cross.svg" alt="Bad" width="20" height="20" />Subscription comes first</td>
+                <td class="compare__cell"><img src="/prototypes/landing-page/assets/icon-warning.svg" alt="Partly" width="20" height="20" />Short previews</td>
+              </tr>
+              <tr>
+                <th class="compare__question" scope="row">Can you download your purchases again, as often as you like?</th>
+                <td class="compare__cell compare__cell--volumo"><img src="/prototypes/landing-page/assets/icon-check.svg" alt="Good" width="20" height="20" />Yes. Unlimited, in any format, for as long as the track is on Volumo</td>
+                <td class="compare__cell"><img src="/prototypes/landing-page/assets/icon-warning.svg" alt="Partly" width="20" height="20" />Up to a limit or for a few weeks. After that, a subscription or a request to support</td>
+                <td class="compare__cell"><img src="/prototypes/landing-page/assets/icon-neutral.svg" alt="Not applicable" width="20" height="20" />No files</td>
+                <td class="compare__cell"><img src="/prototypes/landing-page/assets/icon-warning.svg" alt="Partly" width="20" height="20" />Depends on the pool</td>
+                <td class="compare__cell"><img src="/prototypes/landing-page/assets/icon-check.svg" alt="Good" width="20" height="20" />Usually, from your purchases</td>
+              </tr>
+              <tr>
+                <th class="compare__question" scope="row">Who decides what you see?</th>
+                <td class="compare__cell compare__cell--volumo"><img src="/prototypes/landing-page/assets/icon-check.svg" alt="Good" width="20" height="20" />Curators make the first cut. Your follows tune it to your taste</td>
+                <td class="compare__cell"><img src="/prototypes/landing-page/assets/icon-neutral.svg" alt="Neutral" width="20" height="20" />Charts and editors</td>
+                <td class="compare__cell"><img src="/prototypes/landing-page/assets/icon-neutral.svg" alt="Neutral" width="20" height="20" />Algorithms and playlists</td>
+                <td class="compare__cell"><img src="/prototypes/landing-page/assets/icon-neutral.svg" alt="Neutral" width="20" height="20" />Pool editors, many edits and remixes</td>
+                <td class="compare__cell"><img src="/prototypes/landing-page/assets/icon-neutral.svg" alt="Neutral" width="20" height="20" />Charts and editors</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Top 100 -->
+      <section class="charts lp-section lp-section--dark">
+        <h2 class="charts__title">
+          <span class="charts__line">Top 100 sales charts and banners</span>
+          <span class="charts__line">push what already sells, <span class="charts__muted">so everyone ends up</span></span>
+          <span class="charts__line charts__muted">playing the same tracks</span>
+        </h2>
+        <!-- 4 copies of the 5 covers: the track moves by half its width, and each half is wider than any screen -->
+        <div class="charts__marquee" aria-hidden="true">
+          <ul class="charts__strip">
+            <li class="chart chart--dnb">
+              <img class="chart--dnb__circles" src="/prototypes/landing-page/assets/charts/chart-circles.svg" alt="" width="304" height="116" />
+              <span class="chart--dnb__stripes"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+              <span class="chart--dnb__genre">Drum &amp; Bass</span>
+              <span class="chart--dnb__year">2026</span>
+            </li>
+            <li class="chart"><img class="chart__image" src="/prototypes/landing-page/assets/charts/chart-deep-house.png" alt="" width="320" height="320" /></li>
+            <li class="chart"><img class="chart__image" src="/prototypes/landing-page/assets/charts/chart-top-26.png" alt="" width="320" height="320" /></li>
+            <li class="chart"><img class="chart__image" src="/prototypes/landing-page/assets/charts/chart-100.png" alt="" width="320" height="320" /></li>
+            <li class="chart chart--garage">
+              <span class="chart--garage__genre">UK Garage</span>
+              <span class="chart--garage__xo">XO</span>
+              <span class="chart--garage__top">TOP100</span>
+            </li>
+            <li class="chart chart--dnb">
+              <img class="chart--dnb__circles" src="/prototypes/landing-page/assets/charts/chart-circles.svg" alt="" width="304" height="116" />
+              <span class="chart--dnb__stripes"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+              <span class="chart--dnb__genre">Drum &amp; Bass</span>
+              <span class="chart--dnb__year">2026</span>
+            </li>
+            <li class="chart"><img class="chart__image" src="/prototypes/landing-page/assets/charts/chart-deep-house.png" alt="" width="320" height="320" /></li>
+            <li class="chart"><img class="chart__image" src="/prototypes/landing-page/assets/charts/chart-top-26.png" alt="" width="320" height="320" /></li>
+            <li class="chart"><img class="chart__image" src="/prototypes/landing-page/assets/charts/chart-100.png" alt="" width="320" height="320" /></li>
+            <li class="chart chart--garage">
+              <span class="chart--garage__genre">UK Garage</span>
+              <span class="chart--garage__xo">XO</span>
+              <span class="chart--garage__top">TOP100</span>
+            </li>
+            <li class="chart chart--dnb">
+              <img class="chart--dnb__circles" src="/prototypes/landing-page/assets/charts/chart-circles.svg" alt="" width="304" height="116" />
+              <span class="chart--dnb__stripes"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+              <span class="chart--dnb__genre">Drum &amp; Bass</span>
+              <span class="chart--dnb__year">2026</span>
+            </li>
+            <li class="chart"><img class="chart__image" src="/prototypes/landing-page/assets/charts/chart-deep-house.png" alt="" width="320" height="320" /></li>
+            <li class="chart"><img class="chart__image" src="/prototypes/landing-page/assets/charts/chart-top-26.png" alt="" width="320" height="320" /></li>
+            <li class="chart"><img class="chart__image" src="/prototypes/landing-page/assets/charts/chart-100.png" alt="" width="320" height="320" /></li>
+            <li class="chart chart--garage">
+              <span class="chart--garage__genre">UK Garage</span>
+              <span class="chart--garage__xo">XO</span>
+              <span class="chart--garage__top">TOP100</span>
+            </li>
+            <li class="chart chart--dnb">
+              <img class="chart--dnb__circles" src="/prototypes/landing-page/assets/charts/chart-circles.svg" alt="" width="304" height="116" />
+              <span class="chart--dnb__stripes"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+              <span class="chart--dnb__genre">Drum &amp; Bass</span>
+              <span class="chart--dnb__year">2026</span>
+            </li>
+            <li class="chart"><img class="chart__image" src="/prototypes/landing-page/assets/charts/chart-deep-house.png" alt="" width="320" height="320" /></li>
+            <li class="chart"><img class="chart__image" src="/prototypes/landing-page/assets/charts/chart-top-26.png" alt="" width="320" height="320" /></li>
+            <li class="chart"><img class="chart__image" src="/prototypes/landing-page/assets/charts/chart-100.png" alt="" width="320" height="320" /></li>
+            <li class="chart chart--garage">
+              <span class="chart--garage__genre">UK Garage</span>
+              <span class="chart--garage__xo">XO</span>
+              <span class="chart--garage__top">TOP100</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Your own sound -->
+      <section class="feed lp-section lp-section--dark">
+        <div class="feed__intro">
+          <h2 class="feed__title">Volumo helps you find music you love and keep <span class="feed__accent">your own sound</span></h2>
+          <p class="feed__text">No Top 100. Follow the labels and artists you love, and My Feed brings new music that fits your taste, without the filler.</p>
+        </div>
+        <div class="feed__media">
+          <img class="feed__phone" src="/prototypes/landing-page/assets/feed-phone.png" alt="My Feed in the Volumo app on a phone" width="1152" height="864" loading="lazy" />
+        </div>
+      </section>
+
+      <!-- Build a collection -->
+      <section class="collection lp-section lp-section--light" id="features">
+        <div class="lp-heading collection__intro">
+          <h2 class="lp-h2"><span class="lp-h2__muted">Build a collection</span> <span>no one else has</span></h2>
+          <p class="lp-heading__text lp-heading__text--large">Every great DJ has a collection no one else has. You can't build one on a streaming plan: streamed tracks go when you stop paying. On Volumo you buy once, the music is yours, and we help you keep it in order.</p>
+        </div>
+        <ul class="collection__cards">
+          <li class="perk">
+            <div class="perk__body">
+              <h3 class="perk__title">The file stays yours</h3>
+              <p class="perk__text">No subscription. Download in any format, play it on any CDJ or USB stick, and download it again whenever you need, for as long as it's on Volumo.</p>
+            </div>
+            <div class="perk__art perk__art--files" aria-hidden="true">
+              <img src="/prototypes/landing-page/assets/icon-folder.svg" alt="" width="48" height="40" />
+              <img src="/prototypes/landing-page/assets/icon-audio-file.svg" alt="" width="36" height="48" />
+              <img src="/prototypes/landing-page/assets/icon-audio-file.svg" alt="" width="36" height="48" />
+            </div>
+          </li>
+          <li class="perk">
+            <div class="perk__body">
+              <h3 class="perk__title">Straight to your cloud</h3>
+              <p class="perk__text">Send tracks from Volumo to Dropbox or Google Drive. They sync to your laptop and to DJ gear that plays from the cloud, so you can leave the USB stick at home.</p>
+            </div>
+            <div class="perk__art perk__art--cloud">
+              <img src="/prototypes/landing-page/assets/logo-dropbox.svg" alt="Dropbox" width="48" height="48" />
+              <img src="/prototypes/landing-page/assets/logo-google-drive.svg" alt="Google Drive" width="48" height="48" />
+            </div>
+          </li>
+          <li class="perk">
+            <div class="perk__body">
+              <h3 class="perk__title">Named your way</h3>
+              <p class="perk__text">Set how your files and folders are named. Your library is in order the moment you download.</p>
+            </div>
+            <div class="perk__art perk__art--naming" aria-hidden="true">
+              <p class="naming__label">Custom file name</p>
+              <div class="naming__row">
+                <span class="naming__chip">
+                  <svg class="naming__drag" width="16" height="16" viewBox="0 0 16 16"><path d="M5.33 2.67h1.34v1.33H5.33zM9.33 2.67h1.34v1.33H9.33zM5.33 7.33h1.34v1.34H5.33zM9.33 7.33h1.34v1.34H9.33zM5.33 12h1.34v1.33H5.33zM9.33 12h1.34v1.33H9.33z" /></svg>
+                  <span class="naming__chip-text">Artists</span>
+                  <img src="/prototypes/landing-page/assets/icon-close.svg" alt="" width="12" height="12" />
+                </span>
+                <span class="naming__separator">—</span>
+                <span class="naming__group">
+                  <span class="naming__chip">
+                    <svg class="naming__drag" width="16" height="16" viewBox="0 0 16 16"><path d="M5.33 2.67h1.34v1.33H5.33zM9.33 2.67h1.34v1.33H9.33zM5.33 7.33h1.34v1.34H5.33zM9.33 7.33h1.34v1.34H9.33zM5.33 12h1.34v1.33H5.33zM9.33 12h1.34v1.33H9.33z" /></svg>
+                    <span class="naming__chip-text">Track title</span>
+                  </span>
+                  <span class="naming__chip naming__chip--plain">
+                    <span class="naming__chip-text">(Mix name)</span>
+                    <img src="/prototypes/landing-page/assets/icon-close.svg" alt="" width="12" height="12" />
+                  </span>
+                </span>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- New on the shelf -->
+      <section class="shelf lp-section lp-section--light" id="listen">
+        <div class="shelf__intro">
+          <h2 class="lp-h2">New on the shelf this week</h2>
+          <p class="lp-heading__text lp-heading__text--large">Every week our curators pick the best new releases in each genre. Pick your sound.<br class="lp-break" /> Last week's picks stay in the store.</p>
+        </div>
+        <div class="shelf__genres" role="tablist" aria-label="Genres">
+          <button class="genre genre--active" type="button" role="tab" aria-controls="shelf-releases" aria-selected="true">Drum &amp; Bass</button>
+          <button class="genre" type="button" role="tab" aria-controls="shelf-releases" aria-selected="false">Techno</button>
+          <button class="genre" type="button" role="tab" aria-controls="shelf-releases" aria-selected="false">House</button>
+          <button class="genre" type="button" role="tab" aria-controls="shelf-releases" aria-selected="false">Tech House</button>
+          <button class="genre" type="button" role="tab" aria-controls="shelf-releases" aria-selected="false">Progressive House</button>
+          <button class="genre" type="button" role="tab" aria-controls="shelf-releases" aria-selected="false">Deep House</button>
+          <button class="genre" type="button" role="tab" aria-controls="shelf-releases" aria-selected="false">Minimal / Deep Tech</button>
+        </div>
+        <ul class="shelf__releases" id="shelf-releases" role="tabpanel" aria-live="polite">
+          <li class="release" style="--release-art: url(/prototypes/landing-page/assets/releases/release-1.png)">
+            <img class="release__cover" src="/prototypes/landing-page/assets/releases/release-1.png" alt="" width="240" height="240" loading="lazy" />
+            <div class="release__info"><p class="release__title">Blue Pulse [EP]</p><p class="release__artist">Hiraeth</p></div>
+          </li>
+          <li class="release" style="--release-art: url(/prototypes/landing-page/assets/releases/release-2.png)">
+            <img class="release__cover" src="/prototypes/landing-page/assets/releases/release-2.png" alt="" width="240" height="240" loading="lazy" />
+            <div class="release__info"><p class="release__title">Why Am I Built This Way / More Than A Warning</p><p class="release__artist">SangLien</p></div>
+          </li>
+          <li class="release" style="--release-art: url(/prototypes/landing-page/assets/releases/release-3.png)">
+            <img class="release__cover" src="/prototypes/landing-page/assets/releases/release-3.png" alt="" width="240" height="240" loading="lazy" />
+            <div class="release__info"><p class="release__title">Q45 / The Promised Lands</p><p class="release__artist">X-E-Dos</p></div>
+          </li>
+          <li class="release" style="--release-art: url(/prototypes/landing-page/assets/releases/release-4.png)">
+            <img class="release__cover" src="/prototypes/landing-page/assets/releases/release-4.png" alt="" width="240" height="240" loading="lazy" />
+            <div class="release__info"><p class="release__title">Now You Are Gone</p><p class="release__artist">FX909</p></div>
+          </li>
+          <li class="release" style="--release-art: url(/prototypes/landing-page/assets/releases/release-5.png)">
+            <img class="release__cover" src="/prototypes/landing-page/assets/releases/release-5.png" alt="" width="240" height="240" loading="lazy" />
+            <div class="release__info"><p class="release__title">Help Me</p><p class="release__artist">Destiny</p></div>
+          </li>
+          <li class="release release--more">
+            <a class="release__more-link roll-host" href="#">
+              <span class="release__more-art">
+                <span class="release__more-circle"><img src="/prototypes/landing-page/assets/view-more-circle.svg" alt="" width="78" height="78" /></span>
+                <span class="roll roll--x"><span class="roll__item"><img src="/prototypes/landing-page/assets/icon-arrow-right-dark.svg" alt="" width="20" height="20" /></span><span class="roll__item roll__item--next" aria-hidden="true"><img src="/prototypes/landing-page/assets/icon-arrow-right-dark.svg" alt="" width="20" height="20" /></span></span>
+              </span>
+              <span class="release__info release__info--more"><span class="release__title">View more</span><span class="release__artist">This week’s picks in Drum &amp; Bass</span></span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Testimonials -->
+      <section class="reviews lp-section lp-section--light" id="testimonials">
+        <h2 class="lp-h2">What DJs say</h2>
+        <ul class="reviews__grid">
+          <li class="review">
+            <blockquote class="review__quote"><img src="/prototypes/landing-page/assets/icon-quote.svg" alt="" width="18" height="16" /><p>The website is helpful when buying tunes as I can listen to all of the track and not just part of it.</p></blockquote>
+            <p class="review__author">Mark Thompson <span>United Kingdom</span></p>
+          </li>
+          <li class="review">
+            <blockquote class="review__quote"><img src="/prototypes/landing-page/assets/icon-quote.svg" alt="" width="18" height="16" /><p>I love the fact that I can redownload my purchases if I delete any by mistake.</p></blockquote>
+            <p class="review__author">Lena Fischer <span>Germany</span></p>
+          </li>
+          <li class="review">
+            <blockquote class="review__quote"><img src="/prototypes/landing-page/assets/icon-quote.svg" alt="" width="18" height="16" /><p>It has some good features like paying the same price regardless of format and repeat downloads.</p></blockquote>
+            <p class="review__author">Daan de Vries <span>Netherlands</span></p>
+          </li>
+          <li class="review">
+            <blockquote class="review__quote"><img src="/prototypes/landing-page/assets/icon-quote.svg" alt="" width="18" height="16" /><p>The selection of tracks is great.</p></blockquote>
+            <p class="review__author">Chloé Martin <span>France</span></p>
+          </li>
+          <li class="review">
+            <blockquote class="review__quote"><img src="/prototypes/landing-page/assets/icon-quote.svg" alt="" width="18" height="16" /><p>Would rather buy from you because of your DJ friendly setup.</p></blockquote>
+            <p class="review__author">Jake Morris <span>Australia</span></p>
+          </li>
+          <li class="review">
+            <blockquote class="review__quote"><img src="/prototypes/landing-page/assets/icon-quote.svg" alt="" width="18" height="16" /><p>I've already recommended you. Great quality. I'll keep buying at such a reasonable price.</p></blockquote>
+            <p class="review__author">Pablo Ortega <span>Spain</span></p>
+          </li>
+        </ul>
+      </section>
+
+      <!-- FAQ -->
+      <section class="faq lp-section lp-section--light" id="faq">
+        <h2 class="lp-h2 faq__title"><span>Frequently</span> <span>asked questions</span></h2>
+        <div class="faq__list">
+          <details class="faq__item" open>
+            <summary class="faq__question"><span class="faq__icon" aria-hidden="true"></span><span class="faq__question-text">Can I move my library from another store?</span></summary>
+            <div class="faq__body"><p class="faq__answer">Purchases can't move between stores. Your old files stay yours: keep them in your DJ library and add new tracks from Volumo.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__question"><span class="faq__icon" aria-hidden="true"></span><span class="faq__question-text">Which formats can I download?</span></summary>
+            <div class="faq__body"><p class="faq__answer">MP3 320, WAV, AIFF and FLAC. Every format costs the same, and you can download a track again in another format any time.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__question"><span class="faq__icon" aria-hidden="true"></span><span class="faq__question-text">Do I need a subscription?</span></summary>
+            <div class="faq__body"><p class="faq__answer">No. You pay per track, and listening before you buy is free.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__question"><span class="faq__icon" aria-hidden="true"></span><span class="faq__question-text">Is the account free?</span></summary>
+            <div class="faq__body"><p class="faq__answer">Yes. The account costs nothing, and you pay only for the tracks you buy.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__question"><span class="faq__icon" aria-hidden="true"></span><span class="faq__question-text">Is VAT included in the price?</span></summary>
+            <div class="faq__body"><p class="faq__answer">VAT for your country is added at checkout where it applies.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__question"><span class="faq__icon" aria-hidden="true"></span><span class="faq__question-text">Can I save downloads straight to the cloud?</span></summary>
+            <div class="faq__body"><p class="faq__answer">Yes. You can send purchases to Dropbox or Google Drive.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__question"><span class="faq__icon" aria-hidden="true"></span><span class="faq__question-text">Why might I not find every release here?</span></summary>
+            <div class="faq__body"><p class="faq__answer">Because we pick. Every delivery passes quality checks and our curators, and each week the best new releases go on the shelf. If a label you play is missing, tell us which one.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__question"><span class="faq__icon" aria-hidden="true"></span><span class="faq__question-text">Who runs Volumo?</span></summary>
+            <div class="faq__body"><p class="faq__answer">Volumo Music OÜ, a company registered in Tallinn, Estonia.</p></div>
+          </details>
+        </div>
+      </section>
+
+      <!-- Final CTA -->
+      <section class="finale lp-section lp-section--dark">
+        <!-- Background Gradient (Figma): the hero's, turned -90°; covers the footer too, as the Figma frame does -->
+        <div class="lp-glow lp-glow--finale" aria-hidden="true">
+          <div class="lp-glow__frame"><img class="lp-glow__img" src="/prototypes/landing-page/assets/gradient/finale.svg" alt="" width="2397" height="2082" /></div>
+        </div>
+        <div class="finale__inner lp-grid">
+          <h2 class="finale__title">
+            <span>Your collection</span>
+            <span class="finale__accent">starts here</span>
+          </h2>
+          <div class="finale__lead">
+            <p class="finale__text">Create a free account, pick your genres, and this week's picks are ready for you.</p>
+            <a class="lp-button" href="#">
+              <img src="/prototypes/landing-page/assets/icon-arrow-right.svg" alt="" width="20" height="20" />
+              Create a free account
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="lp-footer">
+      <div class="lp-footer__inner">
+        <p>© Volumo Music OÜ, 2026. All rights reserved.</p>
+        <p class="lp-footer__meta"><span>Tallinn, Estonia</span><img src="/prototypes/landing-page/assets/dot.svg" alt="" width="4" height="4" /><span>EU VAT Number: EE102388455</span></p>
+      </div>
+    </footer>
+
+    <script type="module" src="/prototypes/landing-page/main.js"></script>
+  </body>
+</html>

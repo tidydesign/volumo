@@ -1,0 +1,1886 @@
+/* Landing Page 01. Mobile-first; the Figma frame is 1440 (laptop). */
+
+/* BDO Grotesk is not on Google Fonts: local variable font */
+@font-face {
+  font-family: "BDO Grotesk";
+  src: url(/prototypes/landing-page/assets/fonts/BDOGrotesk-VF.ttf) format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+.lp {
+  font-family: var(--lp-font-text);
+  font-size: var(--lp-text-s-size);
+  line-height: var(--lp-text-s-line);
+  color: var(--lp-color-black);
+  background-color: var(--lp-surface-light);
+}
+
+.lp a {
+  text-decoration: none;
+}
+
+.lp ul,
+.lp ol {
+  list-style: none;
+}
+
+/* Shared pieces */
+
+.lp-section {
+  padding: var(--lp-section-pad) var(--page-gutter);
+}
+
+.lp-section--light {
+  background-color: var(--lp-surface-light);
+  color: var(--lp-color-black);
+}
+
+.lp-section--dark {
+  background-color: var(--lp-surface-dark);
+  color: var(--lp-color-white);
+}
+
+.lp-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  column-gap: var(--lp-gap-xl);
+}
+
+/* Block, not flex: SplitText turns words into boxes, and a flex column would put
+   each word of a plain-text title on its own line. The two-tone parts stack instead. */
+.lp-h2 {
+  display: block;
+  font-family: var(--lp-font-display);
+  font-weight: var(--lp-weight-regular);
+  font-size: var(--lp-h2-size);
+  line-height: var(--lp-h2-line);
+  letter-spacing: var(--lp-tracking-display);
+  color: var(--lp-color-black);
+}
+
+.lp-h2 > span {
+  display: block;
+}
+
+.lp-h2__muted {
+  color: var(--lp-color-grey);
+}
+
+.lp-heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lp-gap-l);
+}
+
+.lp-heading__text {
+  max-width: 64ch;
+  font-weight: var(--lp-weight-medium);
+  color: var(--lp-color-grey);
+}
+
+.lp-heading__text--large {
+  font-weight: var(--lp-weight-regular);
+  font-size: var(--lp-text-m-size);
+  line-height: var(--lp-text-m-line);
+}
+
+.lp-break {
+  display: none;
+}
+
+@media (min-width: 1200px) {
+  .lp-break {
+    display: inline;
+  }
+}
+
+.lp-button {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--lp-gap-s);
+  height: var(--lp-button-height);
+  padding: 0 var(--lp-gap-xl) 0 var(--lp-gap-l);
+  background-color: var(--lp-color-accent);
+  color: var(--lp-color-black);
+  font-weight: var(--lp-weight-semibold);
+  white-space: nowrap;
+}
+
+/*
+  Button hover (main.js wraps the label and the icon in .roll):
+  the label moves up and its copy comes up from below, the icon leaves to the right
+  and its copy comes in from the left, the lighter fill fades in on top of the accent
+*/
+.lp-button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--lp-color-accent-hover);
+  opacity: 0;
+  transition: opacity var(--lp-hover-duration) var(--ease-default);
+}
+
+.roll {
+  display: inline-grid;
+  overflow: hidden;
+  vertical-align: top;
+}
+
+.roll__item {
+  grid-area: 1 / 1;
+  display: block;
+  transition:
+    transform var(--lp-hover-duration) var(--ease-default),
+    opacity var(--lp-hover-duration) var(--ease-default);
+}
+
+.roll__item img {
+  display: block;
+}
+
+.roll__item--next {
+  opacity: 0;
+  transform: translateY(100%);
+}
+
+.roll--x .roll__item--next {
+  transform: translateX(-100%);
+}
+
+@media (hover: hover) {
+  .lp-button:hover::before {
+    opacity: 1;
+  }
+
+  .roll-host:hover .roll__item {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+
+  .roll-host:hover .roll--x .roll__item {
+    transform: translateX(100%);
+  }
+
+  .roll-host:hover .roll__item--next,
+  .roll-host:hover .roll--x .roll__item--next {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.lp-button:focus-visible {
+  outline: 2px solid var(--lp-color-accent-hover);
+  outline-offset: 2px;
+}
+
+/* Header */
+
+/*
+  Sticks to the top; main.js adds .lp-header--light while a light section is under it.
+  The light background is a layer that fades in (opacity), the logos crossfade.
+  Text colour is the one colour transition here: there is no transform/opacity way to
+  recolour live text without duplicating the navigation.
+*/
+.lp-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lp-gap-xl);
+  height: var(--lp-header-height);
+  padding: 0 var(--page-gutter);
+  color: var(--lp-color-white);
+  font-weight: var(--lp-weight-medium);
+  transition: color var(--lp-header-theme-duration) var(--ease-default);
+}
+
+.lp-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--lp-surface-light);
+  opacity: 0;
+  transition: opacity var(--lp-header-theme-duration) var(--ease-default);
+}
+
+/* Dark fill as a layer under the light one, so it can fade out at the top of the page */
+.lp-header::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-color: var(--lp-surface-dark);
+  transition: opacity var(--lp-header-theme-duration) var(--ease-default);
+}
+
+.lp-header--top::after {
+  opacity: 0;
+}
+
+.lp-header--light {
+  color: var(--lp-color-black);
+}
+
+.lp-header--light::before {
+  opacity: 1;
+}
+
+.lp-header__tagline {
+  color: var(--lp-color-light-grey);
+  transition: color var(--lp-header-theme-duration) var(--ease-default);
+}
+
+/* Grey text on the light header */
+.lp-header--light .lp-header__tagline {
+  color: var(--lp-color-grey);
+}
+
+.lp-header__home {
+  display: grid;
+}
+
+.lp-header__logo {
+  grid-area: 1 / 1;
+  transition: opacity var(--lp-header-theme-duration) var(--ease-default);
+}
+
+.lp-header__logo--on-light,
+.lp-header--light .lp-header__logo--on-dark {
+  opacity: 0;
+}
+
+.lp-header--light .lp-header__logo--on-light {
+  opacity: 1;
+}
+
+/* Nav: the hovered link gets an underline drawn from the left, the others dim */
+.lp-header__nav a {
+  position: relative;
+  transition: color var(--lp-hover-duration) var(--ease-default);
+}
+
+.lp-header__nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--lp-hover-duration) var(--ease-default);
+}
+
+@media (hover: hover) {
+  .lp-header__nav:has(a:hover) a:not(:hover) {
+    color: var(--lp-color-light-grey);
+  }
+
+  .lp-header--light .lp-header__nav:has(a:hover) a:not(:hover) {
+    color: var(--lp-color-grey);
+  }
+
+  .lp-header__nav a:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+.lp-header__nav a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-header,
+  .lp-header::before,
+  .lp-header::after,
+  .lp-header__tagline,
+  .lp-header__logo,
+  .lp-header__nav a,
+  .lp-header__nav a::after,
+  .lp-button::before,
+  .release__more-circle::after,
+  .roll__item {
+    transition: none;
+  }
+}
+
+.lp-header__brand {
+  display: flex;
+  align-items: center;
+  gap: 27px;
+}
+
+.lp-header__tagline {
+  display: none;
+}
+
+.lp-header__nav {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .lp-header__tagline {
+    display: inline;
+  }
+}
+
+@media (min-width: 1200px) {
+  .lp-header {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .lp-header__nav {
+    grid-column: span 2;
+    display: flex;
+    justify-content: center;
+    gap: var(--lp-gap-2xl);
+  }
+
+  .lp-header__cta {
+    justify-self: end;
+    width: var(--lp-button-width);
+  }
+}
+
+/* Hero */
+
+.hero {
+  /* --lp-steps-height is measured in main.js; the fallback is the 1440 layout */
+  --lp-steps-height: 102px;
+  background-color: var(--lp-surface-dark);
+  color: var(--lp-color-white);
+}
+
+/* Background Gradient (hero and finale, from Figma): a 1440 square frame holding the blurred
+   ellipse SVG, as placed in the design. The layer carries the section's dark fill, so it can
+   reach under the header (hero) and the footer (finale). Kept as its own element for animation. */
+.hero,
+.finale {
+  position: relative;
+  isolation: isolate;
+}
+
+.lp-glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background-color: var(--lp-surface-dark);
+  pointer-events: none;
+}
+
+.lp-glow--hero {
+  top: calc(-1 * var(--lp-header-height));
+}
+
+.lp-glow--finale {
+  bottom: calc(-1 * var(--lp-footer-height, 0px));
+}
+
+.lp-glow__frame {
+  position: absolute;
+  left: 0;
+  width: var(--lp-glow-size);
+  aspect-ratio: 1;
+}
+
+.lp-glow--hero .lp-glow__frame {
+  top: var(--lp-glow-hero-top);
+}
+
+.lp-glow--finale .lp-glow__frame {
+  top: 50%;
+  transform: translateY(-50%) rotate(-90deg);
+  animation: lp-glow-spin var(--lp-glow-spin-duration) linear infinite;
+}
+
+/* The whole frame turns clockwise about its centre, from its Figma angle (-90°) */
+@keyframes lp-glow-spin {
+  to {
+    transform: translateY(-50%) rotate(270deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-glow--finale .lp-glow__frame {
+    animation: none;
+  }
+}
+
+/* The SVG's box is bigger than the frame (blur room): 2397×2082 on 1440, shifted up-left */
+.lp-glow__img {
+  position: absolute;
+  top: calc(-642 / 1440 * 100%);
+  left: calc(-957 / 1440 * 100%);
+  width: calc(2397 / 1440 * 100%);
+  max-width: none;
+  height: auto;
+}
+
+/* First screen = header + intro; the covers start below the fold.
+   Content is centred vertically in the space above the steps. */
+.hero__intro {
+  align-content: center;
+  row-gap: var(--lp-gap-2xl);
+  min-height: calc(100svh - var(--lp-header-height));
+  /* The sticky steps cover the bottom of the first screen: keep that strip free */
+  padding: var(--lp-gap-2xl) var(--page-gutter)
+    calc(var(--lp-steps-height) + var(--lp-steps-offset) + var(--lp-gap-2xl));
+}
+
+.hero__title {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--lp-font-display);
+  font-weight: var(--lp-weight-regular);
+  font-size: var(--lp-display-size);
+  line-height: 1;
+  letter-spacing: var(--lp-tracking-display);
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.hero__title-accent {
+  color: var(--lp-color-accent);
+}
+
+.hero__lead {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--lp-gap-2xl);
+}
+
+.hero__text {
+  max-width: var(--lp-text-column);
+  font-size: var(--lp-text-m-size);
+  line-height: var(--lp-text-m-line);
+  color: var(--lp-color-light-grey);
+}
+
+@media (min-width: 640px) {
+  .hero__lead {
+    grid-column: 3 / span 4;
+  }
+}
+
+@media (min-width: 1200px) {
+  .hero__lead .lp-button {
+    width: var(--lp-button-width);
+  }
+
+  .hero__lead {
+    grid-column: 4 / span 3;
+  }
+}
+
+/* Hero steps: at the bottom of the first screen, over the covers. The hero is one screen and
+   stays pinned while it plays (hero-scroll.js), so the steps stay put too. */
+.steps {
+  position: absolute;
+  right: var(--page-gutter);
+  bottom: var(--lp-steps-offset);
+  left: var(--page-gutter);
+  z-index: 2;
+  background-color: var(--lp-surface-dark-blur);
+  -webkit-backdrop-filter: blur(var(--lp-blur-bar));
+  backdrop-filter: blur(var(--lp-blur-bar));
+}
+
+.steps__progress {
+  position: relative;
+  height: 2px;
+  overflow: hidden;
+  background-color: var(--lp-progress-track);
+}
+
+/* No step lit at rest; hero-scroll.js moves the line on step by step (scaleX) */
+.steps__progress-bar {
+  position: absolute;
+  inset: 0;
+  background-color: var(--lp-color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.steps__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--lp-gap-xl);
+}
+
+.steps__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lp-gap-xs);
+  padding: var(--lp-gap-l);
+}
+
+.steps__label {
+  font-weight: var(--lp-weight-bold);
+  font-size: var(--lp-text-xs-size);
+  line-height: var(--lp-text-xs-line);
+  color: var(--lp-color-accent);
+  text-transform: uppercase;
+}
+
+.steps__value {
+  font-family: var(--lp-font-display);
+  font-size: var(--lp-card-title-size);
+  line-height: var(--lp-card-title-line);
+  letter-spacing: var(--lp-tracking-display);
+}
+
+.steps__text {
+  margin-top: var(--lp-gap-s);
+  color: var(--lp-color-light-grey);
+}
+
+@media (min-width: 1200px) {
+  .steps__list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Hero covers: a layer over the hero content. hero-scroll.js turns the markup's covers into
+   columns (.covers__column, one per grid column) and moves them; the grid only sets the
+   columns' x and width. Vertical positions come from the script. */
+.covers {
+  --lp-covers-row-gap: var(--lp-gap-2xl);
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+  column-gap: var(--lp-gap-xl);
+  padding-inline: var(--page-gutter);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Before the script has built the columns, and with reduced motion: no covers */
+.covers > .covers__item {
+  display: none;
+}
+
+.covers__column {
+  display: grid;
+  row-gap: var(--lp-covers-row-gap);
+}
+
+.covers__item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+@media (min-width: 640px) {
+  .covers {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1200px) {
+  .covers {
+    --lp-covers-row-gap: var(--lp-covers-row-gap-wide);
+    grid-template-columns: repeat(7, var(--lp-cover-size));
+    justify-content: space-between;
+    padding-inline: var(--lp-gap-3xl);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .covers {
+    display: none;
+  }
+}
+
+/* A bigger catalogue */
+
+.catalogue {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lp-gap-2xl);
+}
+
+.catalogue__intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--lp-gap-2xl);
+}
+
+.catalogue__note {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lp-gap-s);
+  padding: var(--lp-gap-xl);
+  border-left: 1px solid var(--lp-color-accent);
+}
+
+.catalogue__note-title {
+  font-family: var(--lp-font-display);
+  font-weight: var(--lp-weight-regular);
+  font-size: var(--lp-card-title-size);
+  line-height: var(--lp-card-title-line);
+  letter-spacing: var(--lp-tracking-display);
+}
+
+.catalogue__note-text {
+  font-weight: var(--lp-weight-medium);
+  font-size: var(--lp-text-s-size);
+  line-height: var(--lp-text-s-line);
+}
+
+.catalogue__stats {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--lp-gap-l);
+  align-items: end;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--lp-gap-xl);
+  min-height: 240px;
+  padding: var(--lp-gap-xl);
+  font-weight: var(--lp-weight-medium);
+}
+
+.stat--accent {
+  background-color: var(--lp-color-accent);
+  color: var(--lp-color-black);
+}
+
+.stat--dark {
+  align-self: start;
+  background-color: var(--lp-surface-dark-card);
+  color: var(--lp-color-light-grey);
+}
+
+.stat__value {
+  font-family: var(--lp-font-display);
+  font-weight: var(--lp-weight-regular);
+  font-size: var(--lp-stat-size);
+  line-height: 1;
+  letter-spacing: var(--lp-tracking-display);
+  text-transform: uppercase;
+}
+
+.stat--dark .stat__value {
+  color: var(--lp-color-accent);
+}
+
+@media (min-width: 640px) {
+  .catalogue {
+    padding-top: calc(var(--lp-section-pad) + var(--lp-catalogue-parallax-room));
+  }
+
+  .catalogue__stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--lp-gap-xl);
+  }
+
+  .stat--accent {
+    margin-top: 108px;
+  }
+
+  .stat {
+    min-height: 420px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .catalogue {
+    flex-direction: row;
+    gap: var(--lp-gap-xl);
+  }
+
+  .catalogue__intro,
+  .catalogue__stats {
+    flex: 1 1 0;
+  }
+}
+
+/* Why DJs switch */
+
+.why {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lp-gap-2xl);
+  padding-inline: 0;
+  overflow: hidden;
+}
+
+.why__title {
+  padding-inline: var(--page-gutter);
+}
+
+.why__track {
+  display: flex;
+  gap: var(--lp-gap-xl);
+  padding-inline: var(--page-gutter);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--page-gutter);
+  scrollbar-width: none;
+}
+
+.why__track::-webkit-scrollbar {
+  display: none;
+}
+
+/* Pinned mode (main.js): vertical scroll moves the track with transform */
+.why--pinned .why__track {
+  overflow: visible;
+  scroll-snap-type: none;
+}
+
+.feature {
+  /* 1 design px of the 318px Figma card: the art scales with the card */
+  --u: calc(100cqw / 318);
+  container-type: inline-size;
+  position: relative;
+  flex: 0 0 calc(100% - 40px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--lp-surface-dark-card);
+  color: var(--lp-color-white);
+  scroll-snap-align: start;
+}
+
+/* Fluid cards: 4 per screen from 1200 */
+@media (min-width: 640px) {
+  .feature {
+    flex-basis: calc((100% - 2 * var(--lp-gap-xl)) / 2.5);
+  }
+}
+
+@media (min-width: 1200px) {
+  .feature {
+    flex-basis: calc((100% - 3 * var(--lp-gap-xl)) / 4);
+  }
+}
+
+.feature__image {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: auto;
+}
+
+.feature__art {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+/* Spacer for cards whose art is a single image laid behind the text */
+.feature__image + .feature__body {
+  margin-top: 100cqw;
+}
+
+.feature__body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 130px;
+  padding: var(--lp-gap-xl);
+}
+
+.feature__title {
+  font-family: var(--lp-font-display);
+  font-weight: var(--lp-weight-regular);
+  font-size: var(--lp-card-title-size);
+  line-height: var(--lp-card-title-line);
+  letter-spacing: var(--lp-tracking-display);
+}
+
+.feature__text {
+  color: var(--lp-color-light-grey);
+}
+
+/* Card 1 art: glow + folder with a file */
+.feature__files-glow {
+  position: absolute;
+  /* Blur 144 in Figma: the SVG carries 144px of blur room around the 378px ellipse */
+  top: calc(-333 * var(--u));
+  left: calc(-174 * var(--u));
+  width: calc(666 * var(--u));
+  height: auto;
+  max-width: none;
+}
+
+.feature__files-folder {
+  position: absolute;
+  top: calc(55 * var(--u));
+  left: calc(47 * var(--u));
+  width: calc(224 * var(--u));
+  height: auto;
+  max-width: none;
+}
+
+.feature__files-name {
+  position: absolute;
+  top: calc(235 * var(--u));
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--lp-font-display);
+  font-weight: var(--lp-weight-medium);
+  font-size: calc(12 * var(--u));
+  line-height: calc(16 * var(--u));
+  white-space: nowrap;
+  text-shadow: var(--lp-shadow-text);
+}
+
+/* Card 2 art: glow + format chips */
+.feature__formats-glow {
+  position: absolute;
+  /* Blur 144 in Figma: 144px of blur room around the 233×408 shape */
+  top: calc(-241 * var(--u));
+  left: calc(-99 * var(--u));
+  width: calc(521 * var(--u));
+  height: auto;
+  max-width: none;
+}
+
+.feature__formats {
+  position: absolute;
+  top: calc(100 * var(--u));
+  left: calc(39 * var(--u));
+  display: grid;
+  grid-template-columns: repeat(2, calc(120 * var(--u)));
+  gap: calc(6 * var(--u));
+}
+
+.format-chip {
+  display: flex;
+  flex-direction: column;
+  gap: calc(4 * var(--u));
+  padding: calc(12 * var(--u));
+  border-radius: calc(6 * var(--u));
+  background-color: var(--lp-surface-dark-chip);
+  box-shadow: var(--lp-shadow-chip);
+}
+
+.format-chip__name {
+  font-weight: var(--lp-weight-semibold);
+  font-size: calc(12 * var(--u));
+  line-height: calc(16 * var(--u));
+}
+
+.format-chip__spec {
+  font-weight: var(--lp-weight-medium);
+  font-size: calc(10 * var(--u));
+  line-height: calc(12 * var(--u));
+  color: var(--lp-color-light-grey);
+}
+
+/* Seven questions */
+
+.compare {
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+  padding-inline: 0;
+}
+
+.compare .lp-h2 {
+  padding-inline: var(--page-gutter);
+}
+
+.compare__scroll {
+  overflow-x: auto;
+  padding-inline: var(--page-gutter);
+}
+
+.compare__table {
+  width: 100%;
+  min-width: 1120px;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-weight: var(--lp-weight-medium);
+}
+
+.compare__head {
+  height: 64px;
+  padding: var(--lp-gap-l) var(--lp-gap-m);
+  font-weight: var(--lp-weight-semibold);
+  text-align: center;
+  vertical-align: top;
+}
+
+.compare__head span {
+  display: block;
+  margin-top: var(--lp-gap-xs);
+  font-weight: var(--lp-weight-medium);
+  font-size: var(--lp-text-xs-size);
+  line-height: var(--lp-text-xs-line);
+  color: var(--lp-color-grey);
+}
+
+.compare__head--volumo {
+  vertical-align: middle;
+  background-color: var(--lp-surface-accent-soft);
+}
+
+.compare__head--volumo img {
+  margin-inline: auto;
+}
+
+.compare__question {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  height: 116px;
+  padding: var(--lp-gap-l);
+  background-color: var(--lp-surface-light);
+  font-weight: var(--lp-weight-medium);
+  text-align: left;
+}
+
+.compare__corner {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background-color: var(--lp-surface-light);
+}
+
+.compare__cell {
+  padding: var(--lp-gap-xl) var(--lp-gap-m) var(--lp-gap-l);
+  text-align: center;
+  vertical-align: top;
+}
+
+.compare__cell img {
+  margin: 0 auto var(--lp-gap-s);
+}
+
+.compare__cell--volumo {
+  background-color: var(--lp-surface-accent-soft);
+}
+
+.compare__table tbody tr:nth-child(odd) > * {
+  background-color: var(--lp-surface-stripe);
+}
+
+.compare__table tbody tr:nth-child(odd) > .compare__cell--volumo {
+  background-color: var(--lp-surface-accent-stripe);
+}
+
+@media (min-width: 1200px) {
+  .compare__question {
+    position: static;
+  }
+
+  .compare__corner {
+    position: static;
+  }
+}
+
+/* Top 100 charts */
+
+.charts {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--lp-gap-2xl);
+  padding-inline: 0;
+  overflow: hidden;
+}
+
+.charts__title {
+  padding-inline: var(--page-gutter);
+  font-family: var(--lp-font-display);
+  font-weight: var(--lp-weight-regular);
+  font-size: var(--lp-h3-size);
+  line-height: var(--lp-h3-line);
+  letter-spacing: var(--lp-tracking-display);
+  text-align: center;
+}
+
+@media (min-width: 1200px) {
+  .charts {
+    gap: var(--lp-gap-3xl);
+  }
+
+  .charts__line {
+    display: block;
+  }
+}
+
+.charts__muted {
+  color: var(--lp-color-light-grey);
+}
+
+.charts__marquee {
+  width: 100%;
+  overflow: hidden;
+}
+
+/* 4 identical sets: moving by -50% lands exactly on the 3rd set, so the loop is seamless */
+.charts__strip {
+  display: flex;
+  width: max-content;
+  animation: lp-marquee var(--lp-marquee-duration) linear infinite;
+}
+
+@keyframes lp-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .charts__strip {
+    animation: none;
+  }
+}
+
+.chart {
+  position: relative;
+  flex: 0 0 var(--lp-chart-size);
+  /* margin instead of gap, so each set has the same width including its trailing space */
+  margin-right: var(--lp-gap-xl);
+  height: var(--lp-chart-size);
+  overflow: hidden;
+  border-radius: var(--lp-radius-hairline);
+}
+
+.chart__image {
+  width: 100%;
+  height: 100%;
+}
+
+/* Chart covers 1 and 5 are built in HTML: Figma can't export the parts that sit off the frame.
+   Their inner layout is in 320px units and scales with the cover. */
+.chart--dnb,
+.chart--garage {
+  --u: calc(var(--lp-chart-size) / 320);
+}
+
+.chart--dnb {
+  background-color: var(--lp-chart-dnb-bg);
+}
+
+.chart--dnb__circles {
+  position: absolute;
+  top: calc(8 * var(--u));
+  left: calc(8 * var(--u));
+  width: calc(304 * var(--u));
+  height: auto;
+}
+
+.chart--dnb__stripes {
+  position: absolute;
+  top: calc(134 * var(--u));
+  left: calc(8 * var(--u));
+  right: calc(8 * var(--u));
+  height: calc(158 * var(--u));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.chart--dnb__stripes span {
+  background-color: var(--lp-chart-dnb-stripe);
+}
+
+.chart--dnb__stripes span:nth-child(1) { height: calc(20 * var(--u)); }
+.chart--dnb__stripes span:nth-child(2) { height: calc(16 * var(--u)); }
+.chart--dnb__stripes span:nth-child(3) { height: calc(14 * var(--u)); }
+.chart--dnb__stripes span:nth-child(4) { height: calc(12 * var(--u)); }
+.chart--dnb__stripes span:nth-child(5) { height: calc(10 * var(--u)); }
+.chart--dnb__stripes span:nth-child(6) { height: calc(8 * var(--u)); }
+.chart--dnb__stripes span:nth-child(7) { height: calc(6 * var(--u)); }
+.chart--dnb__stripes span:nth-child(8) { height: calc(4 * var(--u)); }
+.chart--dnb__stripes span:nth-child(n + 9) { height: calc(2 * var(--u)); }
+
+.chart--dnb__genre,
+.chart--dnb__year {
+  position: absolute;
+  top: calc(296 * var(--u));
+  font-weight: var(--lp-weight-medium);
+  font-size: calc(14 * var(--u));
+  line-height: calc(20 * var(--u));
+  color: var(--lp-chart-dnb-text);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.chart--dnb__genre {
+  left: calc(8 * var(--u));
+}
+
+.chart--dnb__year {
+  right: calc(8 * var(--u));
+}
+
+.chart--garage {
+  background-color: var(--lp-chart-garage-bg);
+  color: var(--lp-chart-garage-text);
+}
+
+.chart--garage__genre,
+.chart--garage__xo {
+  position: absolute;
+  font-family: var(--lp-font-display);
+  text-transform: uppercase;
+  letter-spacing: var(--lp-tracking-display);
+}
+
+.chart--garage__genre {
+  top: calc(176 * var(--u));
+  left: calc(7 * var(--u));
+  font-size: calc(14 * var(--u));
+  line-height: calc(20 * var(--u));
+}
+
+.chart--garage__xo {
+  top: calc(166 * var(--u));
+  left: calc(268 * var(--u));
+  font-size: calc(32 * var(--u));
+  line-height: calc(32 * var(--u));
+}
+
+.chart--garage__top {
+  position: absolute;
+  top: calc(200 * var(--u));
+  left: calc(7 * var(--u));
+  font-family: var(--lp-font-condensed);
+  font-weight: 640;
+  font-size: calc(152 * var(--u));
+  line-height: calc(120 * var(--u));
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  font-variation-settings: "GRAD" 128, "XOPQ" 96, "XTRA" 468, "YOPQ" 79, "YTAS" 750, "YTDE" -203, "YTFI" 738, "YTLC" 514, "YTUC" 712, "wdth" 32, "opsz" 144;
+}
+
+/* Your own sound */
+
+.feed {
+  display: grid;
+  gap: var(--lp-gap-xl);
+  padding-block: var(--lp-gap-2xl);
+  overflow: hidden;
+}
+
+.feed__intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--lp-gap-l);
+}
+
+.feed__title {
+  font-family: var(--lp-font-display);
+  font-weight: var(--lp-weight-regular);
+  font-size: var(--lp-h2-size);
+  line-height: var(--lp-h2-line);
+  letter-spacing: var(--lp-tracking-display);
+}
+
+.feed__accent {
+  color: var(--lp-color-accent);
+}
+
+.feed__text {
+  max-width: var(--lp-text-column);
+  font-size: var(--lp-text-m-size);
+  line-height: var(--lp-text-m-line);
+  color: var(--lp-color-light-grey);
+}
+
+/* Square column; the photo (1152×864 on a 660 column in Figma) spills past it and the
+   section crops it */
+.feed__media {
+  position: relative;
+  aspect-ratio: 1;
+}
+
+.feed__phone {
+  position: absolute;
+  top: calc(-72 / 660 * 100%);
+  left: calc(-246 / 660 * 100%);
+  width: calc(1152 / 660 * 100%);
+  max-width: none;
+  height: auto;
+}
+
+@media (min-width: 1200px) {
+  .feed {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Build a collection */
+
+.collection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lp-gap-2xl);
+}
+
+.perk__text {
+  min-height: calc(2 * var(--lp-text-s-line));
+}
+
+.collection__cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lp-gap-m);
+}
+
+.perk {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lp-gap-xl);
+  padding: 25px;
+  border: 1px solid var(--lp-outline-light);
+  border-radius: var(--lp-radius-hairline);
+}
+
+.perk__body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.perk__title {
+  font-family: var(--lp-font-display);
+  font-weight: var(--lp-weight-regular);
+  font-size: var(--lp-card-title-size);
+  line-height: var(--lp-card-title-line);
+  letter-spacing: var(--lp-tracking-display);
+}
+
+.perk__text {
+  color: var(--lp-color-grey);
+}
+
+.perk__art {
+  display: flex;
+  align-items: flex-end;
+  height: 96px;
+}
+
+.perk__art--files {
+  gap: 20px;
+}
+
+.perk__art--files img:first-child {
+  margin-bottom: 4px;
+}
+
+.perk__art--cloud {
+  gap: var(--lp-gap-l);
+}
+
+.perk__art--naming {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: var(--lp-gap-s);
+  overflow: hidden;
+}
+
+.naming__label {
+  font-weight: var(--lp-weight-semibold);
+  font-size: var(--lp-text-xs-size);
+  line-height: var(--lp-text-xs-line);
+  color: var(--lp-color-grey);
+}
+
+.naming__row {
+  display: flex;
+  align-items: center;
+  gap: var(--lp-gap-s);
+  padding: var(--lp-gap-xs);
+  background-color: var(--lp-surface-chip-row);
+  font-weight: var(--lp-weight-medium);
+  white-space: nowrap;
+}
+
+.naming__group {
+  display: flex;
+  gap: var(--lp-gap-xs);
+}
+
+.naming__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lp-gap-xs);
+  height: 28px;
+  padding: var(--lp-gap-xs) var(--lp-gap-s) var(--lp-gap-xs) var(--lp-gap-xs);
+  background-color: var(--lp-surface-light);
+}
+
+.naming__chip--plain {
+  padding-left: var(--lp-gap-s);
+}
+
+.naming__chip-text {
+  padding-inline: var(--lp-gap-xs);
+}
+
+.naming__drag {
+  fill: var(--lp-color-grey);
+}
+
+.perk__text {
+  min-height: calc(2 * var(--lp-text-s-line));
+}
+
+.collection__intro .lp-heading__text {
+  max-width: none;
+}
+
+/* Text and cards split the row 50/50 */
+@media (min-width: 1200px) {
+  .collection {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+/* New on the shelf */
+
+.shelf {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--lp-gap-2xl);
+  padding-inline: 0;
+}
+
+.shelf__intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding-inline: var(--page-gutter);
+  text-align: center;
+}
+
+.shelf__intro .lp-heading__text {
+  max-width: 659px;
+}
+
+.shelf__genres {
+  display: flex;
+  gap: var(--lp-gap-xs);
+  max-width: 100%;
+  margin-top: var(--lp-gap-2xl);
+  padding-inline: var(--page-gutter);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.shelf__genres::-webkit-scrollbar {
+  display: none;
+}
+
+.genre {
+  position: relative;
+  flex: 0 0 auto;
+  height: var(--lp-button-height);
+  padding: 0 20px;
+  border: 1px solid var(--lp-outline-light);
+  border-radius: var(--lp-radius-hairline);
+  background: none;
+  font: inherit;
+  font-weight: var(--lp-weight-semibold);
+  color: var(--lp-color-black);
+  cursor: pointer;
+}
+
+.genre--active {
+  border-color: var(--lp-color-accent);
+  background-color: var(--lp-color-accent);
+}
+
+/* Hover: the label rolls (main.js), an accent outline fades in over the grey one */
+.genre::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border: 1px solid var(--lp-color-accent);
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--lp-hover-duration) var(--ease-default);
+}
+
+@media (hover: hover) {
+  .genre:hover::after {
+    opacity: 1;
+  }
+}
+
+.genre:focus-visible {
+  outline: 2px solid var(--lp-color-accent);
+  outline-offset: 2px;
+}
+
+.shelf__releases {
+  display: grid;
+  align-items: start;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--lp-gap-xs);
+  width: 100%;
+  padding-inline: var(--page-gutter);
+}
+
+.release {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--lp-radius-hairline);
+  background: var(--release-art) center / cover;
+  color: var(--lp-color-white);
+}
+
+.release__cover {
+  position: relative;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.release__info {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--lp-gap-xs);
+  padding: var(--lp-gap-l);
+  background-color: var(--lp-surface-release-info);
+  -webkit-backdrop-filter: blur(var(--lp-blur-release));
+  backdrop-filter: blur(var(--lp-blur-release));
+}
+
+.release__title {
+  overflow: hidden;
+  font-weight: var(--lp-weight-medium);
+  font-size: var(--lp-text-m-size);
+  line-height: var(--lp-text-m-line);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The border sits outside the cell, as in Figma (the card is 2px bigger than its neighbours) */
+.release--more {
+  align-self: stretch;
+  margin: -1px;
+  border: 1px solid var(--lp-outline-light);
+  background: none;
+  color: var(--lp-color-black);
+}
+
+/* Fills the card, which takes the row's height from the other releases: when the genre
+   line wraps (Progressive House), the art gives up the room instead of the row growing */
+.release__more-link {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.release__more-art {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  background-color: var(--lp-surface-accent-stripe);
+}
+
+.release__more-art > * {
+  grid-area: 1 / 1;
+}
+
+/* Positioned like the circle, and later in the markup, so the arrow stays on top */
+.release__more-art > .roll {
+  position: relative;
+}
+
+/* Hover, as on the buttons: the arrow leaves to the right and its copy comes in from the
+   left (.roll--x), the lighter fill fades in on top of the circle */
+.release__more-circle {
+  position: relative;
+  display: block;
+}
+
+.release__more-circle img {
+  display: block;
+}
+
+.release__more-circle::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background-color: var(--lp-color-accent-hover);
+  opacity: 0;
+  transition: opacity var(--lp-hover-duration) var(--ease-default);
+}
+
+@media (hover: hover) {
+  .release__more-link:hover .release__more-circle::after {
+    opacity: 1;
+  }
+}
+
+.release__more-link:focus-visible {
+  outline: 2px solid var(--lp-color-accent);
+  outline-offset: -2px;
+}
+
+.release__info--more {
+  /* Browser Inter sets "…in Drum & Bass" a fraction wider than Figma: the smaller (invisible)
+     right padding keeps it on one line at 1440, as in the design */
+  padding-right: var(--lp-gap-m);
+  background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+@media (min-width: 640px) {
+  .shelf__releases {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1200px) {
+  .shelf {
+    gap: var(--lp-gap-3xl);
+  }
+
+  .shelf__genres {
+    margin-top: 0;
+    margin-bottom: calc(var(--lp-gap-2xl) - var(--lp-gap-3xl));
+  }
+
+  .shelf__releases {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+/* Testimonials */
+
+.reviews {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lp-gap-2xl);
+}
+
+.reviews__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--lp-gap-xl);
+}
+
+.review {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--lp-gap-xl);
+  min-height: 192px;
+  padding: var(--lp-gap-xl);
+  border-radius: var(--lp-radius-hairline);
+  background-color: var(--lp-surface-quote);
+}
+
+.review__quote {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  font-family: var(--lp-font-display);
+  font-size: var(--lp-text-m-size);
+  line-height: var(--lp-text-m-line);
+}
+
+/* Block, not flex: the text is split into lines (text-reveal.js), and in a flex
+   container each word would become its own line */
+.review__author {
+  display: block;
+  font-weight: var(--lp-weight-medium);
+  font-size: var(--lp-text-m-size);
+  line-height: var(--lp-text-m-line);
+}
+
+.review__author span {
+  display: block;
+  font-weight: var(--lp-weight-regular);
+  font-size: var(--lp-text-s-size);
+  line-height: var(--lp-text-s-line);
+  color: var(--lp-color-grey);
+}
+
+@media (min-width: 640px) {
+  .reviews__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1200px) {
+  .reviews__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* FAQ */
+
+.faq {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lp-gap-2xl);
+}
+
+.faq__list {
+  border-top: 1px solid var(--lp-outline-grey);
+}
+
+/* Spacing is split so the open and closed states line up: the question keeps
+   --lp-faq-answer-gap under it, the item adds the rest up to --lp-gap-xl */
+.faq__item {
+  padding-bottom: calc(var(--lp-gap-xl) - var(--lp-faq-answer-gap));
+  border-bottom: 1px solid var(--lp-outline-grey);
+}
+
+/* Block with the icon absolutely placed (not flex): the text is split into lines */
+.faq__question {
+  position: relative;
+  display: block;
+  padding: var(--lp-gap-xl) 0 var(--lp-faq-answer-gap) calc(var(--lp-icon-size) + var(--lp-gap-m));
+  font-weight: var(--lp-weight-medium);
+  font-size: var(--lp-text-m-size);
+  line-height: var(--lp-text-m-line);
+  list-style: none;
+  cursor: pointer;
+}
+
+.faq__question::-webkit-details-marker {
+  display: none;
+}
+
+.faq__question-text {
+  display: block;
+}
+
+/*
+  Plus drawn with two bars. Open (.faq__item--open, main.js): the icon turns 180deg clockwise
+  while the vertical bar lies down onto the horizontal one, giving a minus.
+*/
+.faq__icon {
+  position: absolute;
+  top: calc(var(--lp-gap-xl) + (var(--lp-text-m-line) - var(--lp-icon-size)) / 2);
+  left: 0;
+  width: var(--lp-icon-size);
+  height: var(--lp-icon-size);
+  transition: transform var(--lp-faq-duration) var(--ease-default);
+}
+
+.faq__icon::before,
+.faq__icon::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - var(--lp-faq-icon-bar) / 2);
+  left: var(--lp-faq-icon-inset);
+  right: var(--lp-faq-icon-inset);
+  height: var(--lp-faq-icon-bar);
+  background-color: currentColor;
+  transition: transform var(--lp-faq-duration) var(--ease-default);
+}
+
+.faq__icon::after {
+  transform: rotate(90deg);
+}
+
+.faq__item--open .faq__icon {
+  transform: rotate(180deg);
+}
+
+.faq__item--open .faq__icon::after {
+  transform: rotate(180deg);
+}
+
+/* Hover: the question turns grey (the icon keeps its colour) */
+.faq__question-text {
+  transition: color var(--lp-hover-duration) var(--ease-default);
+}
+
+@media (hover: hover) {
+  .faq__question:hover .faq__question-text {
+    color: var(--lp-color-grey);
+  }
+}
+
+.faq__question:focus-visible {
+  outline: 2px solid var(--lp-color-accent);
+  outline-offset: 2px;
+}
+
+/* Height is animated by main.js when the answer opens and closes */
+.faq__body {
+  overflow: hidden;
+}
+
+.faq__answer {
+  padding: 0 0 var(--lp-faq-answer-gap) calc(var(--lp-icon-size) + var(--lp-gap-m));
+  color: var(--lp-color-grey);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq__question-text,
+  .faq__icon,
+  .faq__icon::before,
+  .faq__icon::after {
+    transition: none;
+  }
+}
+
+@media (min-width: 1200px) {
+  .faq {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: var(--lp-gap-xl);
+  }
+
+  .faq__title,
+  .faq__list {
+    flex: 1 1 0;
+  }
+}
+
+/* Final CTA */
+
+/* Laid out like the hero: full screen under the sticky header, content centred vertically */
+.finale {
+  display: grid;
+  align-content: center;
+  min-height: 100svh;
+  padding-top: calc(var(--lp-header-height) + var(--lp-gap-2xl));
+  padding-bottom: var(--lp-gap-2xl);
+}
+
+.finale__inner {
+  row-gap: var(--lp-gap-2xl);
+}
+
+.finale__title {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--lp-font-display);
+  font-weight: var(--lp-weight-regular);
+  font-size: var(--lp-display-size);
+  line-height: 1;
+  letter-spacing: var(--lp-tracking-display);
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.finale__accent {
+  color: var(--lp-color-accent);
+}
+
+.finale__lead {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--lp-gap-2xl);
+}
+
+.finale__text {
+  max-width: var(--lp-text-column);
+  font-size: var(--lp-text-l-size);
+  line-height: var(--lp-text-l-line);
+  color: var(--lp-color-light-grey);
+}
+
+@media (min-width: 640px) {
+  .finale__lead {
+    grid-column: 3 / span 4;
+  }
+}
+
+@media (min-width: 1200px) {
+  .finale__lead {
+    grid-column: 4 / span 3;
+  }
+
+  .finale__lead .lp-button {
+    width: var(--lp-button-width);
+  }
+}
+
+/* Footer */
+
+/* No background of its own: the finale's glow layer runs under it (dark + gradient).
+   Positioned, so it paints after (above) that layer. */
+.lp-footer {
+  position: relative;
+  padding-inline: var(--page-gutter);
+}
+
+.lp-footer__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lp-gap-s);
+  padding: var(--lp-gap-xl) 0;
+  border-top: 1px solid var(--lp-outline-dark-translucent);
+  font-weight: var(--lp-weight-medium);
+  color: var(--lp-color-muted);
+}
+
+.lp-footer__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--lp-gap-s);
+}
+
+@media (min-width: 640px) {
+  .lp-footer__inner {
+    flex-direction: row;
+    justify-content: space-between;
+    padding-block: 32px;
+  }
+}
+
+/* Text reveals (text-reveal.js) */
+
+/* Title lines are masks; a little room below keeps descenders (y, g) whole */
+.split-line-mask {
+  padding-bottom: var(--lp-mask-bleed);
+  margin-bottom: calc(-1 * var(--lp-mask-bleed));
+}
+
+.split-char,
+.split-line {
+  will-change: transform, opacity;
+}

@@ -46,6 +46,8 @@
   --ease-out-quad: cubic-bezier(0.5, 1, 0.89, 1);
   --duration-menu: 300ms;
   --menu-item-offset: -20px; /* navigation/profile items start 20px higher */
+  /* Action buttons: green "Done" state hold (mirrors DONE_HOLD) */
+  --done-hold: 1600ms;
 }
 
 /*
@@ -79,6 +81,16 @@
   --vl-action-primary-pressed: #0e38b8;
   --vl-action-green: #09e017;
 
+  --vl-action-green-hover: #70eb51;
+
+  /* Brand */
+  --vl-brand-lime: #99ff00;
+
+  /* Overlays and translucent surfaces */
+  --vl-overlay: rgba(4, 7, 10, 0.64); /* behind popups (estimated from the Checkout mockups) */
+  --vl-basic-black-a24: rgba(4, 7, 10, 0.24);
+  --vl-bg-secondary-a20: rgba(22, 25, 31, 0.2);
+
   /* Waveform */
   --vl-waveform-played: #ff5714;
 
@@ -97,8 +109,14 @@
   --vl-text-secondary-line: 12px;
   --vl-text-large-size: 16px;
   --vl-text-large-line: 20px;
+  --vl-title-h2-size: 24px;
+  --vl-title-h2-line: 24px;
   --vl-title-h3-size: 20px;
   --vl-title-h3-line: 20px;
+  --vl-title-h4-size: 16px;
+  --vl-title-h4-line: 16px;
+  --vl-title-h5-size: 12px;
+  --vl-title-h5-line: 12px;
   /* Headers/H3: Roboto Flex Black, wide (other axes are at their defaults) */
   --vl-font-family-title: "Roboto Flex", "Inter", system-ui, sans-serif;
   --vl-font-weight-black: 900;
@@ -150,6 +168,8 @@
     /* Laptop content uses the desktop release layout, so titles are 24 here too */
     --vl-title-h3-size: 24px;
     --vl-title-h3-line: 24px;
+    --vl-title-h2-size: 32px;
+    --vl-title-h2-line: 32px;
   }
 }
 
@@ -174,4 +194,109 @@
   :root {
     --page-gutter: 48px;
   }
+}
+
+/*
+  Landing Page 01 (file "Volumo - UI Design 2.0"): light sections, lavender accent, BDO Grotesk headings.
+  Only a 1440 frame exists; smaller sizes come from clamp().
+*/
+:root {
+  /* Colors */
+  --lp-color-accent: #b499ff;
+  --lp-color-white: #ffffff;
+  --lp-color-black: #04070a;
+  --lp-color-accent-hover: #c0adff;
+  --lp-color-grey: #666f7a;
+  --lp-color-light-grey: #afb5c2;
+  --lp-color-muted: #848d99;
+  --lp-surface-dark: #0d1014;
+  --lp-surface-dark-card: #16191f;
+  --lp-surface-dark-chip: #232933;
+  --lp-surface-dark-blur: rgba(13, 16, 20, 0.8);
+  --lp-surface-light: #ffffff;
+  --lp-surface-stripe: #f5f7fa;
+  --lp-surface-quote: #f0f2f5;
+  --lp-surface-chip-row: #eaeff5;
+  --lp-surface-accent-soft: #f4f0ff;
+  --lp-surface-accent-stripe: #ebe5ff;
+  --lp-surface-release-info: rgba(4, 7, 10, 0.24);
+  --lp-outline-dark: #1c2129;
+  --lp-outline-dark-translucent: rgba(255, 255, 255, 0.08); /* footer line: lets the finale glow show through */
+  --lp-outline-light: #e1e5eb;
+  --lp-outline-grey: #c5cbd6;
+  --lp-progress-track: rgba(255, 255, 255, 0.06);
+  /* Artwork colors of the two chart covers built in HTML */
+  --lp-chart-dnb-bg: #eb2f2f;
+  --lp-chart-dnb-stripe: #ab0c0c;
+  --lp-chart-dnb-text: #ffcbcb;
+  --lp-chart-garage-bg: #7a2d2c;
+  --lp-chart-garage-text: #ffeaed;
+  --lp-shadow-chip: 0 24px 32px rgba(0, 0, 0, 0.25);
+  --lp-shadow-text: 2px 0 6px rgba(0, 0, 0, 0.48);
+  --lp-blur-bar: 48px;
+  --lp-blur-release: 32px;
+
+  /* Typography */
+  --lp-font-display: "BDO Grotesk", "Inter", system-ui, sans-serif;
+  --lp-font-text: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --lp-font-condensed: "Roboto Flex", "Inter", system-ui, sans-serif;
+  --lp-tracking-display: -0.02em;
+  --lp-display-size: clamp(32px, 19px + 4.25vw, 80px);
+  --lp-h2-size: clamp(32px, 23px + 2.5vw, 56px);
+  --lp-h2-line: 1.07;
+  --lp-h3-size: clamp(24px, 18px + 1.67vw, 40px);
+  --lp-h3-line: 1.2;
+  --lp-stat-size: clamp(48px, 42px + 1.67vw, 64px);
+  --lp-card-title-size: 18px;
+  --lp-card-title-line: 24px;
+  --lp-text-l-size: 16px;
+  --lp-text-l-line: 20px;
+  --lp-text-m-size: 14px;
+  --lp-text-m-line: 20px;
+  --lp-text-s-size: 12px;
+  --lp-text-s-line: 16px;
+  --lp-text-xs-size: 10px;
+  --lp-text-xs-line: 12px;
+  --lp-weight-regular: 400;
+  --lp-weight-medium: 500;
+  --lp-weight-semibold: 600;
+  --lp-weight-bold: 700;
+
+  /* Spacing and sizes */
+  --lp-section-pad: clamp(64px, 52px + 3.33vw, 96px);
+  --lp-gap-xs: 4px;
+  --lp-gap-s: 8px;
+  --lp-gap-m: 12px;
+  --lp-gap-l: 16px;
+  --lp-gap-xl: 24px;
+  --lp-gap-2xl: 48px;
+  --lp-gap-3xl: 96px;
+  --lp-button-height: 48px;
+  --lp-header-height: 80px;
+  --lp-button-width: 204px; /* primary CTA in the header and hero */
+  --lp-steps-offset: 16px; /* sticky hero steps sit this far above the viewport bottom */
+  --lp-icon-size: 20px;
+  --lp-cover-size: 96px;
+  --lp-covers-row-gap-wide: 64px; /* hero covers, from 1200px */
+  --lp-chart-size: clamp(200px, 140px + 16.7vw, 320px);
+  --lp-text-column: 432px;
+  --lp-radius-hairline: 1px;
+  --lp-radius-chip: 6px;
+
+  /* Motion (mirrors LANDING in src/motion.js) */
+  --lp-marquee-duration: 70s; /* one loop of the Top 100 strip, linear */
+  --lp-hover-duration: 400ms; /* button roll, nav underline */
+  --lp-header-theme-duration: 500ms; /* header dark <-> light crossfade */
+  --lp-mask-bleed: 0.15em; /* extra room under a title line mask for descenders */
+  --lp-faq-duration: 500ms; /* FAQ icon turn (the answer height uses LANDING.faq in motion.js) */
+  --lp-faq-answer-gap: 10px; /* between an open question and its answer */
+  --lp-faq-icon-bar: 1.5px; /* plus/minus stroke */
+  --lp-faq-icon-inset: 4px;
+  /* A bigger catalogue: extra room above the stat cards for their parallax
+     (LANDING.catalogueParallax in motion.js) */
+  --lp-catalogue-parallax-room: 96px;
+  /* Background Gradient frame (hero, finale), as in Figma */
+  --lp-glow-size: 1440px;
+  --lp-glow-hero-top: -315px; /* from the top of the page */
+  --lp-glow-spin-duration: 16s; /* finale gradient: one clockwise turn, linear (LANDING.glowSpin) */ /* plus/minus bars stop this far from the 20px icon edge */
 }
